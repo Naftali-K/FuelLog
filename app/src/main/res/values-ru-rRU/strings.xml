@@ -8,7 +8,7 @@
     <string name="distance_km_">Расстояние, км *:</string>
     <string name="fuel_price_">Цена на топливо:</string>
     <string name="price_">Цена:</string>
-    <string name="count">Считат</string>
+    <string name="count">Считать</string>
     <string name="liter_100_kilometer_">Литр/100 километров:</string>
     <string name="l_100_km_">л/100 км:</string>
     <string name="kilometer_1_liter_">Километр/1 литр:</string>
@@ -50,4 +50,12 @@
     <string name="back">Назад</string>
     <string name="fuel_consumption_liters_axis_label">Расход топлива (литры) во времени</string>
     <string name="liter_unit">л</string>
+    <string name="chart_type_refueling">История заправок</string>
+    <string name="chart_type_consumption">Расход топлива</string>
+    <string name="unit_l_100km">л/100км</string>
+    <string name="unit_km_1l">км/1л</string>
+    <string name="not_enough_data_for_chart">Недостаточно данных для построения графика</string>
+    <string name="error_add_fuel">Проблема при добавлении заправки. Попробуйте еще раз!</string>
+    <string name="error_update_fuel">Проблема при обновлении заправки. Попробуйте еще раз!</string>
+    <string name="error_delete_fuel">Проблема при удалении заправки. Попробуйте еще раз!</string>
 </resources>

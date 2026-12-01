@@ -6,7 +6,6 @@ import android.util.AttributeSet
 import android.view.View
 import androidx.core.content.ContextCompat
 import com.example.fuellog.R
-import com.example.fuellog.models.FuelConsumption
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -14,12 +13,13 @@ class FuelConsumptionChartView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : View(context, attrs, defStyleAttr) {
 
-    private var data: List<FuelConsumption> = emptyList()
+    private var chartData: List<Pair<Long, Float>> = emptyList()
+    private var yUnit: String = ""
     
     private val density = context.resources.displayMetrics.density
     private val dp = { value: Float -> value * density }
     
-    private val paddingLeft = dp(60f)
+    private val paddingLeft = dp(70f)
     private val paddingRight = dp(20f)
     private val paddingTop = dp(40f)
     private val paddingBottom = dp(40f)
@@ -64,16 +64,17 @@ class FuelConsumptionChartView @JvmOverloads constructor(
     private val chartPath = Path()
     private val fillPath = Path()
 
-    fun setData(newData: List<FuelConsumption>) {
-        this.data = newData
+    fun setData(newData: List<Pair<Long, Float>>, unit: String = "") {
+        this.chartData = newData
+        this.yUnit = unit
         requestLayout()
         invalidate()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val desiredHeight = MeasureSpec.getSize(heightMeasureSpec)
-        val desiredWidth = if (data.size > 1) {
-            (data.size * minWidthPerPoint + paddingLeft + paddingRight).toInt()
+        val desiredWidth = if (chartData.size > 1) {
+            (chartData.size * minWidthPerPoint + paddingLeft + paddingRight).toInt()
                 .coerceAtLeast(MeasureSpec.getSize(widthMeasureSpec))
         } else {
             MeasureSpec.getSize(widthMeasureSpec)
@@ -83,7 +84,7 @@ class FuelConsumptionChartView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        if (data.isEmpty()) return
+        if (chartData.isEmpty()) return
 
         val width = width.toFloat()
         val height = height.toFloat()
@@ -96,44 +97,42 @@ class FuelConsumptionChartView @JvmOverloads constructor(
         val chartWidth = chartRight - chartLeft
         val chartHeight = chartBottom - chartTop
 
-        val maxVal = data.maxOf { it.liters }
-        val maxLiters = if (maxVal <= 0f) 10f else maxVal * 1.2f
-        
-        val literUnit = context.getString(R.string.liter_unit)
+        val maxVal = chartData.maxOf { it.second }
+        val maxY = if (maxVal <= 0f) 10f else maxVal * 1.2f
 
-        // --- 1. Отрисовка сетки и значений оси Y ---
+        // --- 1. Draw grid and Y axis values ---
         textPaint.textAlign = Paint.Align.RIGHT
         val yStepCount = 5
         for (i in 0..yStepCount) {
             val ratio = i.toFloat() / yStepCount
             val y = chartBottom - (ratio * chartHeight)
-            val literValue = ratio * maxLiters
+            val value = ratio * maxY
             
             canvas.drawLine(chartLeft, y, chartRight, y, gridPaint)
             
-            val label = String.format(Locale.getDefault(), "%.1f %s", literValue, literUnit)
+            val label = String.format(Locale.getDefault(), "%.1f %s", value, yUnit)
             canvas.drawText(label, chartLeft - dp(8f), y + (labelSize / 3f), textPaint)
         }
         
         canvas.drawLine(chartLeft, chartTop, chartLeft, chartBottom, axisPaint)
         canvas.drawLine(chartLeft, chartBottom, chartRight, chartBottom, axisPaint)
 
-        if (data.size < 1) return
-
-        val stepX = if (data.size > 1) chartWidth / (data.size - 1) else chartWidth / 2
+        // --- 2. Calculate points ---
+        val stepX = if (chartData.size > 1) chartWidth / (chartData.size - 1) else chartWidth / 2
         val points = mutableListOf<PointF>()
 
         textPaint.textAlign = Paint.Align.CENTER
 
-        data.forEachIndexed { index, item ->
-            val x = if (data.size > 1) chartLeft + index * stepX else width / 2
-            val y = chartBottom - (item.liters / maxLiters * chartHeight)
+        chartData.forEachIndexed { index, item ->
+            val x = if (chartData.size > 1) chartLeft + index * stepX else width / 2
+            val y = chartBottom - (item.second / maxY * chartHeight)
             points.add(PointF(x, y))
             
-            canvas.drawText(dateFormat.format(Date(item.date)), x, chartBottom + dp(20f), textPaint)
+            canvas.drawText(dateFormat.format(Date(item.first)), x, chartBottom + dp(20f), textPaint)
         }
 
-        if (data.size >= 2) {
+        // --- 3. Draw chart line ---
+        if (points.size >= 2) {
             chartPath.reset()
             chartPath.moveTo(points[0].x, points[0].y)
             for (i in 0 until points.size - 1) {
@@ -144,6 +143,7 @@ class FuelConsumptionChartView @JvmOverloads constructor(
             }
             canvas.drawPath(chartPath, linePaint)
 
+            // Fill gradient
             fillPath.set(chartPath)
             fillPath.lineTo(points.last().x, chartBottom)
             fillPath.lineTo(points.first().x, chartBottom)
@@ -159,6 +159,7 @@ class FuelConsumptionChartView @JvmOverloads constructor(
             canvas.drawPath(fillPath, fillPaint)
         }
 
+        // --- 4. Draw points ---
         points.forEach { point ->
             canvas.drawCircle(point.x, point.y, pointRadius, pointPaint)
         }

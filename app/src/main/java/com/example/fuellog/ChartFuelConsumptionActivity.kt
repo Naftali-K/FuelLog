@@ -2,14 +2,13 @@ package com.example.fuellog
 
 import android.os.Bundle
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.Lifecycle
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
+import com.example.fuellog.fragments.FuelConsumptionRateFragment
+import com.example.fuellog.fragments.RefuelingHistoryFragment
 import com.example.fuellog.viewModels.ChartFuelConsumptionViewModel
-import com.example.fuellog.views.FuelConsumptionChartView
-import kotlinx.coroutines.launch
 
 class ChartFuelConsumptionActivity : AppCompatActivity() {
 
@@ -18,21 +17,22 @@ class ChartFuelConsumptionActivity : AppCompatActivity() {
     }
 
     private lateinit var backBtn: ImageView
-    private lateinit var fuelChartView: FuelConsumptionChartView
+    private lateinit var refuelingHistoryTv: TextView
+    private lateinit var consumptionRateTv: TextView
     private lateinit var viewModel: ChartFuelConsumptionViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_chart_fuel_consumption)
 
-        // Инициализация ViewModel (используем стандартный провайдер для совместимости)
         viewModel = ViewModelProvider(this)[ChartFuelConsumptionViewModel::class.java]
 
         setReferences()
         setupListeners()
-        observeViewModel()
+        
+        // Default selection: Fuel Consumption Rate (left side)
+        selectConsumptionRate()
 
-        // Получаем ID транспорта и загружаем данные
         val transportIdString = intent.getStringExtra(EXTRA_TRANSPORT_ID)
         transportIdString?.toIntOrNull()?.let { id ->
             viewModel.loadData(id)
@@ -41,7 +41,8 @@ class ChartFuelConsumptionActivity : AppCompatActivity() {
 
     private fun setReferences() {
         backBtn = findViewById(R.id.back_btn)
-        fuelChartView = findViewById(R.id.fuel_chart_view)
+        refuelingHistoryTv = findViewById(R.id.refueling_history_tv)
+        consumptionRateTv = findViewById(R.id.consumption_rate_tv)
     }
 
     private fun setupListeners() {
@@ -49,18 +50,43 @@ class ChartFuelConsumptionActivity : AppCompatActivity() {
             onBackPressedDispatcher.onBackPressed()
             finish()
         }
+
+        refuelingHistoryTv.setOnClickListener {
+            selectRefuelingHistory()
+        }
+
+        consumptionRateTv.setOnClickListener {
+            selectConsumptionRate()
+        }
     }
 
-    private fun observeViewModel() {
-        // Подписка на StateFlow с учетом жизненного цикла
-        lifecycleScope.launch {
-            repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.fuelData.collect { data ->
-                    if (data.isNotEmpty()) {
-                        fuelChartView.setData(data)
-                    }
-                }
-            }
-        }
+    private fun selectRefuelingHistory() {
+        // Apply "Selected" style to Refueling History
+        refuelingHistoryTv.setTextAppearance(R.style.categorySelectedStyle)
+        refuelingHistoryTv.setBackgroundResource(R.drawable.style_category_selected)
+        
+        // Apply "Not Selected" style to Consumption Rate
+        consumptionRateTv.setTextAppearance(R.style.categoryNotSelectedStyle)
+        consumptionRateTv.setBackgroundResource(R.drawable.style_category_not_selected)
+
+        replaceFragment(RefuelingHistoryFragment())
+    }
+
+    private fun selectConsumptionRate() {
+        // Apply "Selected" style to Consumption Rate
+        consumptionRateTv.setTextAppearance(R.style.categorySelectedStyle)
+        consumptionRateTv.setBackgroundResource(R.drawable.style_category_selected)
+        
+        // Apply "Not Selected" style to Refueling History
+        refuelingHistoryTv.setTextAppearance(R.style.categoryNotSelectedStyle)
+        refuelingHistoryTv.setBackgroundResource(R.drawable.style_category_not_selected)
+
+        replaceFragment(FuelConsumptionRateFragment())
+    }
+
+    private fun replaceFragment(fragment: Fragment) {
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragment_container, fragment)
+            .commit()
     }
 }

@@ -50,7 +50,12 @@
     <string name="back">戻る</string>
     <string name="fuel_consumption_liters_axis_label">燃料消費量（リットル）の推移</string>
     <string name="liter_unit">L</string>
-<!--    <string name="error_add_fuel">給油データの追加に失敗しました。もう一度お試しください。</string>-->
-<!--    <string name="error_update_fuel">給油データの更新に失敗しました。もう一度お試しください。</string>-->
-<!--    <string name="error_delete_fuel">給油データの削除に失敗しました。もう一度お試しください。</string>-->
+    <string name="chart_type_refueling">給油履歴</string>
+    <string name="chart_type_consumption">燃料消費率</string>
+    <string name="unit_l_100km">L/100km</string>
+    <string name="unit_km_1l">km/L</string>
+    <string name="not_enough_data_for_chart">グラフを作成するのに十分なデータがありません</string>
+    <string name="error_add_fuel">給油データの追加に失敗しました。もう一度お試しください。</string>
+    <string name="error_update_fuel">給油データの更新に失敗しました。もう一度お試しください。</string>
+    <string name="error_delete_fuel">給油データの削除に失敗しました。もう一度お試しください。</string>
 </resources>

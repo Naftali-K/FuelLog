@@ -2,19 +2,17 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.roomPlugin)
-//    alias(libs.plugins.ksp)
+    kotlin("kapt")
 }
 
 android {
     namespace = "com.example.fuellog"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.fuellog"
         minSdk = 33
-        targetSdk = 36
+        targetSdk = 34
         versionCode = 1
         versionName = "0.1"
 
@@ -37,12 +35,10 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+}
 
-//    kotlin {
-//        compilerOptions {
-//            optIn.add("kotlin.RequiresOptIn")
-//        }
-//    }
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
@@ -58,7 +54,8 @@ dependencies {
     implementation(libs.swiperefreshlayout)
 
     // Room dependencies
-    implementation(libs.roomRuntime)
-    ksp(libs.roomCompiler)
-    implementation(libs.lifeCycleViewModel) // https://developer.android.com/jetpack/androidx/releases/lifecycle
+    implementation("androidx.room:room-ktx:${libs.versions.roomVersion.get()}")
+    kapt(libs.roomCompiler)
+    implementation(libs.lifeCycleViewModel)
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:${libs.versions.lifeCycleViewModelVersion.get()}")
 }

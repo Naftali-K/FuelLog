@@ -44,13 +44,18 @@
     <string name="title_expenses">Назва витрати:</string>
     <string name="title_expenses_">Назва витрати *:</string>
     <string name="change_filter">Заміна фільтра</string>
-    <string name="change_filter_and_oil">Замена фільтра та мастила</string>
+    <string name="change_filter_and_oil">Заміна фільтра та мастила</string>
     <string name="search">Пошук</string>
     <string name="chart_fuel_consumption">Графік витрати пального</string>
     <string name="back">Назад</string>
     <string name="fuel_consumption_liters_axis_label">Витрата пального (літри) у часі</string>
     <string name="liter_unit">л</string>
-<!--    <string name="error_add_fuel">Помилка при додаванні витрати. Спробуйте ще раз!</string>-->
-<!--    <string name="error_update_fuel">Помилка при оновленні витрати. Спробуйте ще раз!</string>-->
-<!--    <string name="error_delete_fuel">Помилка при видаленні витрати. Спробуйте ще раз!</string>-->
+    <string name="error_add_fuel">Помилка при додаванні заправки. Спробуйте ще раз!</string>
+    <string name="error_update_fuel">Помилка при оновленні заправки. Спробуйте ще раз!</string>
+    <string name="error_delete_fuel">Помилка при видаленні заправки. Спробуйте ще раз!</string>
+    <string name="chart_type_refueling">Історія заправок</string>
+    <string name="chart_type_consumption">Витрата пального</string>
+    <string name="unit_l_100km">л/100км</string>
+    <string name="unit_km_1l">км/1л</string>
+    <string name="not_enough_data_for_chart">Недостатньо даних для побудови графіка</string>
 </resources>

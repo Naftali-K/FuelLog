@@ -50,4 +50,12 @@
     <string name="back">חזור</string>
     <string name="fuel_consumption_liters_axis_label">צריכת דלק (ליטרים) לאורך זמן</string>
     <string name="liter_unit">ל\'</string>
+    <string name="error_add_fuel">בעיה בהוספת צריכת דלק. נסה שוב!</string>
+    <string name="error_update_fuel">בעיה בעדכון צריכת דלק. נסה שוב!</string>
+    <string name="error_delete_fuel">בעיה במחיקת צריכת דלק. נסה שוב!</string>
+    <string name="chart_type_refueling">היסטוריית תדלוק</string>
+    <string name="chart_type_consumption">קצב צריכת דלק</string>
+    <string name="unit_l_100km">ליטר/100 ק\"מ</string>
+    <string name="unit_km_1l">ק\"מ/ליטר</string>
+    <string name="not_enough_data_for_chart">אין מספיק נתונים לבניית התרשים</string>
 </resources>
