@@ -58,4 +58,7 @@
     <string name="unit_l_100km">ליטר/100 ק\"מ</string>
     <string name="unit_km_1l">ק\"מ/ליטר</string>
     <string name="not_enough_data_for_chart">אין מספיק נתונים לבניית התרשים</string>
+    <string name="dimensions_title">מידות (אורך × רוחב × גובה)</string>
+    <string name="dimensions_value">\u2066%1$d × %2$d × %3$d\u2069 מ\"מ</string>
+    <string name="basic_information">מידע בסיסי</string>
 </resources>

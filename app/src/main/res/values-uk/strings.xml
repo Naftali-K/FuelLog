@@ -58,4 +58,7 @@
     <string name="unit_l_100km">л/100км</string>
     <string name="unit_km_1l">км/1л</string>
     <string name="not_enough_data_for_chart">Недостатньо даних для побудови графіка</string>
+    <string name="dimensions_title">Габарити (Д × Ш × В)</string>
+    <string name="dimensions_value">%1$d × %2$d × %3$d мм</string>
+    <string name="basic_information">Основна інформація</string>
 </resources>

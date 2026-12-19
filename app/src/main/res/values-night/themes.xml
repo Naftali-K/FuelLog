@@ -2,9 +2,13 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.FuelLog" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your dark theme here. -->
-        <item name="colorPrimary">@color/light_background</item>
+<!--        <item name="colorPrimary">@color/light_background</item>-->
+<!--        <item name="android:background">#151519</item>-->
+        <item name="android:windowBackground">#151519</item>
     </style>
 
     <color name="colorPrimary">@color/dark_background</color>
     <color name="textColor">@color/light_background</color>
+    <color name="container_background_color">#201F23</color>
+    <color name="container_border_color">#4B4B4E</color>
 </resources>

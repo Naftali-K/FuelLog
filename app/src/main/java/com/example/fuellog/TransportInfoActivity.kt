@@ -3,6 +3,7 @@ package com.example.fuellog
 import android.graphics.Typeface
 import android.os.Bundle
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -25,6 +26,10 @@ class TransportInfoActivity : AppCompatActivity() {
     private lateinit var transportModelTv: TextView
     private lateinit var transportYearTv: TextView
     private lateinit var transportDescriptionTv: TextView
+    private lateinit var dimensionsLinearLayout: LinearLayout
+    private lateinit var lengthTv: TextView
+    private lateinit var widthTv: TextView
+    private lateinit var heightTv: TextView
     private lateinit var fuelCategoryTv: TextView
     private lateinit var otherCategoryTv: TextView
     private var frameLayout: Int = 0
@@ -73,6 +78,10 @@ class TransportInfoActivity : AppCompatActivity() {
         transportModelTv = findViewById(R.id.transport_model_tv)
         transportYearTv = findViewById(R.id.transport_year_tv)
         transportDescriptionTv = findViewById(R.id.transport_description_tv)
+        dimensionsLinearLayout = findViewById(R.id.dimensions_layout)
+        lengthTv = findViewById(R.id.length_tv)
+        widthTv = findViewById(R.id.width_tv)
+        heightTv = findViewById(R.id.height_tv)
         fuelCategoryTv = findViewById(R.id.fuel_category_tv)
         otherCategoryTv = findViewById(R.id.other_category_tv)
         frameLayout = R.id.frame_layout
@@ -111,6 +120,18 @@ class TransportInfoActivity : AppCompatActivity() {
 
         transport?.year.let {
             transportYearTv.text = it.toString()
+        }
+
+        transport?.length?.let {
+            lengthTv.text = it.toString()
+        }
+
+        transport?.width?.let {
+            widthTv.text = it.toString()
+        }
+//
+        transport?.height?.let {
+            heightTv.text = it.toString()
         }
 
         transport?.description.let {

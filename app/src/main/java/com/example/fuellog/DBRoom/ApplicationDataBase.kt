@@ -18,7 +18,7 @@ import com.example.fuellog.models.Transport
 
 // https://youtu.be/YOFyhC4sE8A?si=71tV4zx3ElsfV_At - lesson video
 
-@Database(entities = [Transport::class, FuelConsumption::class, OtherExpenses::class], version = 2, exportSchema = false)
+@Database(entities = [Transport::class, FuelConsumption::class, OtherExpenses::class], version = 3, exportSchema = false)
 abstract class ApplicationDataBase: RoomDatabase() {
     abstract fun transportDAO(): TransportDAO
     abstract fun fuelConsumptionDAO(): FuelConsumptionDAO
@@ -46,7 +46,7 @@ abstract class ApplicationDataBase: RoomDatabase() {
         fun getInstance(context: Context): ApplicationDataBase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(context.applicationContext, ApplicationDataBase::class.java, context.getString(R.string.app_name))
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build().also {
                         INSTANCE = it
                     }
@@ -73,6 +73,15 @@ abstract class ApplicationDataBase: RoomDatabase() {
                         "`date` INTEGER NOT NULL, " +
                         "`price` REAL NOT NULL)")
             }
+        }
+
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `${Transport.TABLE_NAME}` ADD COLUMN `length` REAL")
+                db.execSQL("ALTER TABLE `${Transport.TABLE_NAME}` ADD COLUMN `width` REAL")
+                db.execSQL("ALTER TABLE `${Transport.TABLE_NAME}` ADD COLUMN `height` REAL")
+            }
+
         }
     }
 }

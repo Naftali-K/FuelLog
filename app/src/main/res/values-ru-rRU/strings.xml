@@ -58,4 +58,7 @@
     <string name="error_add_fuel">Проблема при добавлении заправки. Попробуйте еще раз!</string>
     <string name="error_update_fuel">Проблема при обновлении заправки. Попробуйте еще раз!</string>
     <string name="error_delete_fuel">Проблема при удалении заправки. Попробуйте еще раз!</string>
+    <string name="dimensions_title">Габариты (Д × Ш × В)</string>
+    <string name="dimensions_value">%1$d × %2$d × %3$d мм</string>
+    <string name="basic_information">Основная информация</string>
 </resources>

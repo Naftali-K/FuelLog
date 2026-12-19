@@ -19,6 +19,9 @@ import androidx.room.PrimaryKey
  * @property model String, name model of transport
  * @property year Int, year made of transport
  * @property description String, description, information, notes of transport
+ * @property length Float, can be null, length of transport
+ * @property width Float, can be null, width of transport
+ * @property height Float, can be null, height of transport
  */
 
 @Entity
@@ -29,7 +32,10 @@ data class Transport(
     @ColumnInfo var company: String?,
     @ColumnInfo var model: String?,
     @ColumnInfo var year: Int?,
-    @ColumnInfo var description: String?
+    @ColumnInfo var description: String?,
+    @ColumnInfo var length: Float? = null,
+    @ColumnInfo var width: Float? = null,
+    @ColumnInfo var height: Float? = null
 ) {
 
     companion object {

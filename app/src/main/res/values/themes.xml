@@ -3,10 +3,14 @@
     <style name="Base.Theme.FuelLog" parent="Theme.Material3.DayNight.NoActionBar">
         <!-- Customize your light theme here. -->
         <item name="colorPrimary">@color/dark_background</item>
+<!--        <item name="android:background">@android:color/white</item>-->
+        <item name="android:windowBackground">#F5F5F5</item>
     </style>
 
     <style name="Theme.FuelLog" parent="Base.Theme.FuelLog" />
 
     <color name="colorPrimary">@color/light_background</color>
     <color name="textColor">@color/dark_background</color>
+    <color name="container_background_color">#FFFFFF</color>
+    <color name="container_border_color">#D5D5D5</color>
 </resources>

@@ -29,10 +29,14 @@ class AddEditTransportActivity : AppCompatActivity() {
 
     lateinit var backBtn: ImageView
     lateinit var pageTitleTv: TextView
+    lateinit var deleteIvBtn: ImageView
     lateinit var nameEt: EditText
     lateinit var companyEt: EditText
     lateinit var modelEt: EditText
     lateinit var yearEt: EditText
+    lateinit var lengthEt: EditText
+    lateinit var widthEt: EditText
+    lateinit var heightEt: EditText
     lateinit var descriptionEt: EditText
     lateinit var addEditBtn: Button
     lateinit var deleteBtn: Button
@@ -66,6 +70,10 @@ class AddEditTransportActivity : AppCompatActivity() {
             setUnSuccessResult()
         }
 
+        deleteIvBtn.setOnClickListener {
+            openAccessDialog()
+        }
+
         addEditBtn.setOnClickListener { view ->
             inputValidation()
         }
@@ -78,10 +86,14 @@ class AddEditTransportActivity : AppCompatActivity() {
     fun setReferences() {
         backBtn = findViewById(R.id.back_btn)
         pageTitleTv = findViewById(R.id.page_title_tv)
+        deleteIvBtn = findViewById(R.id.delete_iv_btn)
         nameEt = findViewById(R.id.name_et)
         companyEt = findViewById(R.id.company_et)
         modelEt = findViewById(R.id.model_et)
         yearEt = findViewById(R.id.year_et)
+        lengthEt = findViewById(R.id.length_et)
+        widthEt = findViewById(R.id.width_et)
+        heightEt = findViewById(R.id.height_et)
         descriptionEt = findViewById(R.id.description_et)
         addEditBtn = findViewById(R.id.add_edit_btn)
         deleteBtn = findViewById(R.id.delete_btn)
@@ -146,6 +158,16 @@ class AddEditTransportActivity : AppCompatActivity() {
             modelEt.setText(item.model ?: "")
             yearEt.setText(item.year.toString() ?: "")
 
+            item.length?.let {
+                lengthEt.setText(it.toString())
+            }
+            item.width?.let {
+                widthEt.setText(it.toString())
+            }
+            item.height?.let {
+                heightEt.setText(it.toString())
+            }
+
             item.description?.let {
                 descriptionEt.setText(it)
             }
@@ -179,7 +201,8 @@ class AddEditTransportActivity : AppCompatActivity() {
         Log.d(TAG, "setValuesToViews: Set values of transport ID: $transportId")
         pageTitleTv.text = getString(R.string.edit_transport)
         addEditBtn.text = getString(R.string.update)
-        deleteBtn.visibility = View.VISIBLE
+//        deleteBtn.visibility = View.VISIBLE
+        deleteIvBtn.visibility = View.VISIBLE
 
         viewModel.getThisTransport(transportId)
     }
@@ -200,8 +223,19 @@ class AddEditTransportActivity : AppCompatActivity() {
         val modelTransport = modelEt.text.toString()
         val yearMadeString = yearEt.text.toString()
         val descriptionTransport = descriptionEt.text.toString()
+        val length = lengthEt.text.toString().toFloat()
+        val width = widthEt.text.toString().toFloat()
+        val height = widthEt.text.toString().toFloat()
 
-        val transport = Transport(0, nameTransport, companyName, modelTransport, yearMadeString.toInt(), descriptionTransport)
+        val transport = Transport(0,
+            nameTransport,
+            companyName,
+            modelTransport,
+            yearMadeString.toInt(),
+            descriptionTransport,
+            length,
+            width,
+            height)
 
 //        Log.d(TAG, "addNewTransport: Add new Transport")
         viewModel.addNewTransport(transport)
@@ -217,6 +251,9 @@ class AddEditTransportActivity : AppCompatActivity() {
         val modelTransport = modelEt.text.toString()
         val yearMadeString = yearEt.text.toString()
         val descriptionTransport = descriptionEt.text.toString()
+        val length = lengthEt.text.toString().toFloat()
+        val width = widthEt.text.toString().toFloat()
+        val height = widthEt.text.toString().toFloat()
 
         transport?.let {
             it.name = nameTransport
@@ -224,6 +261,9 @@ class AddEditTransportActivity : AppCompatActivity() {
             it.model = modelTransport
             it.year = yearMadeString.toInt()
             it.description = descriptionTransport
+            it.length = length
+            it.width = width
+            it.height = height
 
             Log.d(TAG, "addNewTransport: Update Transport")
             viewModel.updateThisTransport(it)
